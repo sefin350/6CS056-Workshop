@@ -1,48 +1,54 @@
 <x-layouts.app title="Student Details">
+    <div class="w-full max-w-3xl mx-auto bg-white border border-gray-200 rounded-lg shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 mb-6 border-b border-gray-200">
+            <h1 class="text-2xl font-bold text-gray-900">Student Details</h1>
+            <div class="flex flex-wrap gap-3">
+                <a href="{{ route('students.index') }}"
+                   class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 transition">
+                    Back to Students
+                </a>
+                <a href="{{ route('students.edit', $student) }}"
+                   class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 transition">
+                    Edit Student
+                </a>
+            </div>
+        </div>
 
-    <h1>Student Details</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500">ID</p>
+                <p class="mt-1 text-base font-medium text-gray-900">{{ $student->id }}</p>
+            </div>
 
-    <p>
-        <strong>ID:</strong>
-        {{ $student->id }}
-    </p>
+            <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Name</p>
+                <p class="mt-1 text-base font-semibold text-gray-900">{{ $student->name }}</p>
+            </div>
 
-    <p>
-        <strong>Name:</strong>
-        {{ $student->name }}
-    </p>
+            <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Email</p>
+                <p class="mt-1 text-base font-medium text-gray-900">{{ $student->email }}</p>
+            </div>
 
-    <p>
-        <strong>Email:</strong>
-        {{ $student->email }}
-    </p>
+            <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Phone</p>
+                <p class="mt-1 text-base font-medium text-gray-900">{{ $student->phone }}</p>
+            </div>
 
-    <p>
-        <strong>Phone:</strong>
-        {{ $student->phone }}
-    </p>
+            <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Date of Birth</p>
+                <p class="mt-1 text-base font-medium text-gray-900">{{ $student->date_of_birth?->format('d M Y') ?? 'Not available' }}</p>
+            </div>
 
-    <p>
-        <strong>Address:</strong>
-        {{ $student->address }}
-    </p>
+            <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Age</p>
+                <p class="mt-1 text-base font-medium text-gray-900">{{ $student->age ?? 'Not available' }}</p>
+            </div>
 
-    <p>
-        <strong>Date of Birth:</strong>
-        {{ $student->date_of_birth?->format('d M Y') }}
-    </p>
-
-    <p>
-        <strong>Age:</strong>
-        {{ $student->age ?? 'Not available' }}
-    </p>
-
-    <a href="{{ route('students.edit', $student) }}" class="btn">
-        Edit Student
-    </a>
-
-    <a href="{{ route('students.index') }}">
-        Back to Students
-    </a>
-
+            <div class="md:col-span-2">
+                <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Address</p>
+                <p class="mt-1 text-base text-gray-900">{{ $student->address ?: 'Not provided' }}</p>
+            </div>
+        </div>
+    </div>
 </x-layouts.app>
